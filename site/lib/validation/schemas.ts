@@ -1,0 +1,6 @@
+import {z} from "zod";import {hasFullName,normalizePhone} from "./identity";
+const person=z.object({name:z.string().trim().min(3).max(100).refine(hasFullName,"Informe nome e sobrenome."),phone:z.string().trim().min(10).max(20).refine(v=>{try{normalizePhone(v);return true}catch{return false}},"Informe um telefone brasileiro válido.")});
+export const rsvpSchema=z.object({primary:person,attending:z.boolean(),companions:z.array(person).max(5),notes:z.string().trim().max(500).optional(),website:z.string().max(0).optional()});
+export const adminRsvpSchema=rsvpSchema.omit({website:true}).extend({duplicateNameOverride:z.boolean().optional()});
+export const confirmationSchema=z.object({name:z.string().trim().min(3).max(100),phone:z.string(),attending:z.enum(["true","false"]),companionsCount:z.coerce.number().int().min(0).max(5),notes:z.string().max(500).optional(),website:z.string().max(0).optional()}).passthrough();
+export const checkoutSchema=z.object({items:z.array(z.object({giftId:z.string().max(80),quantity:z.number().int().min(1).max(10)})).min(1).max(20),buyer:z.object({name:z.string().min(3).max(100),phone:z.string().min(10).max(20),email:z.string().email(),message:z.string().max(500).optional(),anonymous:z.union([z.literal("on"),z.boolean()]).optional()})});

@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore { match /databases/{database}/documents {
+  function signedIn(){ return request.auth != null; }
+  function admin(){ return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+  // Dados estritamente públicos do evento.
+  match /eventConfig/{doc} { allow read: if true; allow write: if admin(); }
+  // O catálogo público expõe somente presentes ativos.
+  match /gifts/{gift} { allow read: if resource.data.active == true || admin(); allow write: if admin(); }
+  // Dados pessoais só podem ser acessados por administradores. O RSVP usa Admin SDK.
+  match /rsvpGroups/{id} { allow read,write: if admin(); }
+  match /attendees/{id} { allow read,write: if admin(); }
+  match /identityKeys/{id} { allow read,write: if admin(); }
+  // Coleção legada preservada, sem criação pública direta.
+  match /confirmations/{id} { allow read,write: if admin(); }
+  match /orders/{id} { allow read,write: if admin(); }
+  match /paymentEvents/{id} { allow read: if admin(); allow write: if false; }
+  match /auditLogs/{id} { allow read: if admin(); allow write: if false; }
+  // A autorização administrativa é provisionada fora do cliente.
+  match /admins/{id} { allow read: if signedIn() && request.auth.uid == id; allow write: if false; }
+  match /{document=**} { allow read,write: if false; }
+}}

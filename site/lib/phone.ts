@@ -1,0 +1,1 @@
+export function formatPhone(value:string){const d=value.replace(/\D/g,"").slice(-11);return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`}

@@ -1,0 +1,1 @@
+import {redirect} from "next/navigation";import {requireAdmin} from "@/lib/firebase/auth";export default async function SecurePanelLayout({children}:{children:React.ReactNode}){try{await requireAdmin()}catch{redirect("/painel/login")}return children}

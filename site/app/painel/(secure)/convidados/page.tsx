@@ -1,0 +1,1 @@
+import AdminShell from "@/components/admin/AdminShell";import GuestsManager from "@/components/admin/GuestsManager";export default function Page(){return <AdminShell title="Convidados"><GuestsManager/></AdminShell>}
