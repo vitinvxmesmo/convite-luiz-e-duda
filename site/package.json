@@ -8,9 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "migrate:confirmations": "tsx scripts/migrate-confirmations.ts"
+    "migrate:confirmations": "tsx scripts/migrate-confirmations.ts",
+    "seed:gifts": "tsx scripts/seed-gifts.ts",
+    "migrate:rsvp:dry-run": "tsx scripts/migrate-rsvp-firebase.ts",
+    "migrate:rsvp": "tsx scripts/migrate-rsvp-firebase.ts --apply"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "cloudinary": "^2.10.1",
     "firebase": "^12.18.0",
     "firebase-admin": "^14.3.0",
