@@ -34,3 +34,6 @@ site/coverage/
 # Arquivos temporários
 *.tmp
 *.temp
+
+# Local Netlify folder
+.netlify
