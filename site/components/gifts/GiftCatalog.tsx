@@ -32,7 +32,7 @@ export default function GiftCatalog() {
   }, []);
 
   useEffect(() => {
-    fetch(window.location.hostname === "localhost" ? "/api/local/gifts-list" : "/.netlify/functions/gifts-list")
+    fetch("/api/gifts-list")
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("load")))
       .then((rows: Array<{ id: string; name: string; price_cents: number; stock_quantity: number; image_url: string; category: string | null; active: boolean }>) => setGifts(rows.map((row) => ({ id: row.id, name: row.name, description: "Uma escolha para o nosso novo lar.", imageUrl: row.image_url, price: row.price_cents / 100, stock: row.stock_quantity, purchasedQuantity: 0, active: row.active, featured: false }))))
       .catch(() => setGifts([]));

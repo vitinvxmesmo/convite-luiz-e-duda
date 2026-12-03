@@ -17,7 +17,7 @@ export default function GiftsPanel() {
   const [error, setError] = useState("");
 
   async function load() {
-    const response = await fetch(window.location.hostname === "localhost" ? "/api/local/gifts-admin" : "/.netlify/functions/gifts-admin");
+    const response = await fetch("/api/gifts-admin");
     if (!response.ok) throw new Error("Não foi possível carregar os produtos.");
     setGifts(await response.json());
   }
@@ -35,20 +35,20 @@ export default function GiftsPanel() {
 
   async function save(event: React.FormEvent) {
     event.preventDefault(); setError(""); setMessage("");
-    const response = await fetch(window.location.hostname === "localhost" ? "/api/local/gifts-admin" : "/.netlify/functions/gifts-admin", { method: editing ? "PUT" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: editing || undefined, name: form.name, priceCents: toCents(form.price), stockQuantity: Number(form.quantity), imageUrl: form.imageUrl, category: form.category || null, active: true }) });
+    const response = await fetch("/api/gifts-admin", { method: editing ? "PUT" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: editing || undefined, name: form.name, priceCents: toCents(form.price), stockQuantity: Number(form.quantity), imageUrl: form.imageUrl, category: form.category || null, active: true }) });
     if (!response.ok) { setError((await response.json()).error || "Não foi possível salvar."); return; }
     setForm(empty); setEditing(null); setMessage("Produto salvo."); await load();
   }
 
   async function remove(id: string) {
     if (!window.confirm("Excluir este produto?")) return;
-    const response = await fetch(window.location.hostname === "localhost" ? "/api/local/gifts-admin" : "/.netlify/functions/gifts-admin", { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, name: "", priceCents: 0, stockQuantity: 0, imageUrl: "" }) });
+    const response = await fetch("/api/gifts-admin", { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, name: "", priceCents: 0, stockQuantity: 0, imageUrl: "" }) });
     if (!response.ok) { setError("Não foi possível excluir o produto."); return; }
     await load(); setMessage("Produto excluído.");
   }
 
   async function toggle(gift: Gift) {
-    await fetch(window.location.hostname === "localhost" ? "/api/local/gifts-admin" : "/.netlify/functions/gifts-admin", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: gift.id, name: gift.name, priceCents: gift.price_cents, stockQuantity: gift.stock_quantity, imageUrl: gift.image_url, category: gift.category, active: !gift.active }) });
+    await fetch("/api/gifts-admin", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: gift.id, name: gift.name, priceCents: gift.price_cents, stockQuantity: gift.stock_quantity, imageUrl: gift.image_url, category: gift.category, active: !gift.active }) });
     await load();
   }
 
