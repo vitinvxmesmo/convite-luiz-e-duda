@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { MercadoPagoConfig, Payment } from "mercadopago";
 import { database } from "@/lib/neon";
-import { adminDb } from "@/lib/firebase/admin";
+import { adminDb } from "@/lib/firebase/firestore";
 import { checkoutSchema } from "@/lib/validation/schemas";
 import crypto from "node:crypto";
 

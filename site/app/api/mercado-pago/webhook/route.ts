@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { MercadoPagoConfig, Payment } from "mercadopago";
-import { adminDb, firebaseConfigured } from "@/lib/firebase/admin";
+import { adminDb, firebaseConfigured } from "@/lib/firebase/firestore";
 import { database } from "@/lib/neon";
 
 function validSignature(request: Request, paymentId: string) {
