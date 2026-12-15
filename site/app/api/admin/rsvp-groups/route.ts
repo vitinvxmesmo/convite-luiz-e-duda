@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { database } from "@/lib/neon";
-import { requireAdmin } from "@/lib/firebase/auth";
 
 export async function GET(request: Request) {
-  try { await requireAdmin(request); } catch { return NextResponse.json({ message: "Não autorizado." }, { status: 401 }); }
+  try {
+    const { requireAdmin } = await import("@/lib/firebase/auth");
+    await requireAdmin(request);
+  } catch {
+    return NextResponse.json({ message: "Não autorizado." }, { status: 401 });
+  }
   try {
     const sql = database();
     const rows = await sql`SELECT g.id, g.full_name, g.phone, g.attendance, g.notes, g.created_at,
