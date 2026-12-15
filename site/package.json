@@ -2,7 +2,9 @@
   "name": "site",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,10 +17,11 @@
     "migrate:rsvp": "tsx scripts/migrate-rsvp-firebase.ts --apply"
   },
   "dependencies": {
+    "@mercadopago/sdk-react": "^1.2.0",
     "@neondatabase/serverless": "^1.2.2",
     "cloudinary": "^2.10.1",
     "firebase": "^12.18.0",
-    "firebase-admin": "^14.3.0",
+    "firebase-admin": "^13.10.0",
     "framer-motion": "^13.1.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.33.0",
