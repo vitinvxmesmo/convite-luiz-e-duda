@@ -3,13 +3,14 @@ import { database } from "@/lib/neon";
 
 type CompanionRow = { id: string; full_name: string; phone: string | null };
 type GuestRow = { id: string; full_name: string; phone: string | null; attendance: boolean; notes: string; created_at: string; companions: CompanionRow[] };
+const privateJson = (body: unknown, init?: ResponseInit) => NextResponse.json(body, { ...init, headers: { ...init?.headers, "Cache-Control": "private, no-store" } });
 
 export async function GET(request: Request) {
   try {
     const { requireAdmin } = await import("@/lib/firebase/auth");
     await requireAdmin(request);
   } catch {
-    return NextResponse.json({ message: "Não autorizado." }, { status: 401 });
+    return privateJson({ message: "Não autorizado." }, { status: 401 });
   }
   try {
     const sql = database();
@@ -26,6 +27,6 @@ export async function GET(request: Request) {
       ];
       return { id: row.id, attending: row.attendance, totalPeople: attendees.length, notes: row.notes, createdAt: row.created_at, attendees };
     });
-    return NextResponse.json({ groups });
-  } catch { return NextResponse.json({ message: "Não foi possível carregar os convidados." }, { status: 500 }); }
+    return privateJson({ groups });
+  } catch { return privateJson({ message: "Não foi possível carregar os convidados." }, { status: 500 }); }
 }
