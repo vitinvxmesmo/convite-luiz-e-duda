@@ -13,6 +13,7 @@
     "test": "vitest run",
     "migrate:confirmations": "tsx scripts/migrate-confirmations.ts",
     "seed:gifts": "tsx scripts/seed-gifts.ts",
+    "seed:admin": "tsx scripts/seed-admin.ts",
     "migrate:rsvp:dry-run": "tsx scripts/migrate-rsvp-firebase.ts",
     "migrate:rsvp": "tsx scripts/migrate-rsvp-firebase.ts --apply"
   },
