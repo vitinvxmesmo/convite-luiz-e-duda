@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { database } from "@/lib/neon";
 
+type CompanionRow = { id: string; full_name: string; phone: string | null };
+type GuestRow = { id: string; full_name: string; phone: string | null; attendance: boolean; notes: string; created_at: string; companions: CompanionRow[] };
+
 export async function GET(request: Request) {
   try {
     const { requireAdmin } = await import("@/lib/firebase/auth");
@@ -15,11 +18,11 @@ export async function GET(request: Request) {
         ORDER BY c.created_at) FILTER (WHERE c.id IS NOT NULL), '[]'::json) AS companions
       FROM rsvp_guests g LEFT JOIN rsvp_companions c ON c.guest_id = g.id
       GROUP BY g.id ORDER BY g.created_at DESC LIMIT 200`;
-    const groups = rows.map((row: any) => {
+    const groups = rows.map((row: GuestRow) => {
       const companions = Array.isArray(row.companions) ? row.companions : [];
       const attendees = [
         { id: row.id, name: row.full_name, normalizedPhone: row.phone || "", role: "primary", attending: row.attendance },
-        ...companions.map((c: any) => ({ id: c.id, name: c.full_name, normalizedPhone: c.phone || "", role: "companion", attending: row.attendance })),
+        ...companions.map((c) => ({ id: c.id, name: c.full_name, normalizedPhone: c.phone || "", role: "companion", attending: row.attendance })),
       ];
       return { id: row.id, attending: row.attendance, totalPeople: attendees.length, notes: row.notes, createdAt: row.created_at, attendees };
     });
