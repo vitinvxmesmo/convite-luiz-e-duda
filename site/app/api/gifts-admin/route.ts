@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { database } from "@/lib/neon";
+import { requireAdmin } from "@/lib/firebase/auth";
 
 type GiftInput = { id?: string; name?: string; priceCents?: number; stockQuantity?: number; imageUrl?: string; category?: string | null; active?: boolean };
 
-export async function GET() {
+export async function GET(request: Request) {
+  try { await requireAdmin(request); } catch { return NextResponse.json({ error: "Não autorizado." }, { status: 401, headers: { "Cache-Control": "private, no-store" } }); }
   try {
     const sql = database();
     const rows = await sql`SELECT id, name, price_cents, stock_quantity, image_url, category, active FROM gifts ORDER BY created_at ASC`;
@@ -14,20 +16,29 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  try { await requireAdmin(request); } catch { return NextResponse.json({ error: "Não autorizado." }, { status: 401 }); }
   return writeGift(request, "create");
 }
 
 export async function PUT(request: Request) {
+  try { await requireAdmin(request); } catch { return NextResponse.json({ error: "Não autorizado." }, { status: 401 }); }
   return writeGift(request, "update");
 }
 
 export async function DELETE(request: Request) {
+  try { await requireAdmin(request); } catch { return NextResponse.json({ error: "Não autorizado." }, { status: 401 }); }
   try {
     const input = await request.json() as GiftInput;
     if (!input.id) return NextResponse.json({ error: "ID obrigatório." }, { status: 400 });
     const sql = database();
-    await sql`DELETE FROM gifts WHERE id=${input.id}`;
-    return new NextResponse(null, { status: 204 });
+    try {
+      await sql`DELETE FROM gifts WHERE id=${input.id}`;
+      return new NextResponse(null, { status: 204 });
+    } catch {
+      const [archived] = await sql`UPDATE gifts SET active=FALSE, stock_quantity=0, updated_at=NOW() WHERE id=${input.id} RETURNING id`;
+      if (!archived) return NextResponse.json({ error: "Produto não encontrado." }, { status: 404 });
+      return NextResponse.json({ archived: true });
+    }
   } catch {
     return NextResponse.json({ error: "Operação não concluída." }, { status: 500 });
   }
