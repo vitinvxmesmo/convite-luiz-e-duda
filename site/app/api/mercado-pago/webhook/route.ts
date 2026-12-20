@@ -13,7 +13,10 @@ function validSignature(request: Request, paymentId: string) {
 
 export async function POST(request: Request) {
   if (!process.env.MERCADO_PAGO_ACCESS_TOKEN) return NextResponse.json({ error: "Not configured" }, { status: 503 });
-  const url = new URL(request.url), paymentId = url.searchParams.get("data.id") || url.searchParams.get("id");
+  const url = new URL(request.url);
+  let body: { data?: { id?: string }; id?: string } = {};
+  try { body = await request.json(); } catch { /* Mercado Pago may send an empty body with query parameters. */ }
+  const paymentId = url.searchParams.get("data.id") || url.searchParams.get("id") || body.data?.id || body.id;
   if (!paymentId || !validSignature(request, paymentId)) return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   const sql = database();
   try {

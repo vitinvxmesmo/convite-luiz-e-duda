@@ -459,10 +459,6 @@
     z-index: 20;
   }
 
-  .z-40 {
-    z-index: 40;
-  }
-
   .z-50 {
     z-index: 50;
   }
@@ -531,6 +527,10 @@
     margin-right: calc(var(--spacing) * 2);
   }
 
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+
   .mb-5 {
     margin-bottom: calc(var(--spacing) * 5);
   }
@@ -591,12 +591,13 @@
     height: calc(var(--spacing) * 12);
   }
 
-  .h-1\/2 {
-    height: 50%;
+  .size-64 {
+    width: calc(var(--spacing) * 64);
+    height: calc(var(--spacing) * 64);
   }
 
-  .h-16 {
-    height: calc(var(--spacing) * 16);
+  .h-1\/2 {
+    height: 50%;
   }
 
   .h-20 {
@@ -661,10 +662,6 @@
 
   .w-64 {
     width: calc(var(--spacing) * 64);
-  }
-
-  .w-\[min\(86vw\,340px\)\] {
-    width: min(86vw, 340px);
   }
 
   .w-full {
@@ -902,16 +899,6 @@
     background-color: #faf7f0;
   }
 
-  .bg-black\/65 {
-    background-color: #000000a6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-black\/65 {
-      background-color: color-mix(in oklab, var(--color-black) 65%, transparent);
-    }
-  }
-
   .bg-black\/70 {
     background-color: #000000b3;
   }
@@ -1025,6 +1012,10 @@
     padding: calc(var(--spacing) * 6);
   }
 
+  .p-7 {
+    padding: calc(var(--spacing) * 7);
+  }
+
   .p-8 {
     padding: calc(var(--spacing) * 8);
   }
@@ -1035,10 +1026,6 @@
 
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
-  }
-
-  .px-3 {
-    padding-inline: calc(var(--spacing) * 3);
   }
 
   .px-4 {
@@ -1091,6 +1078,10 @@
 
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
+  }
+
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
   }
 
   .pb-3 {
@@ -1201,9 +1192,9 @@
     letter-spacing: .3em;
   }
 
-  .tracking-\[\.14em\] {
-    --tw-tracking: .14em;
-    letter-spacing: .14em;
+  .tracking-\[\.18em\] {
+    --tw-tracking: .18em;
+    letter-spacing: .18em;
   }
 
   .tracking-\[\.25em\] {
@@ -1307,16 +1298,6 @@
   @supports (color: color-mix(in lab, red, red)) {
     .text-white\/65 {
       color: color-mix(in oklab, var(--color-white) 65%, transparent);
-    }
-  }
-
-  .text-white\/70 {
-    color: #ffffffb3;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .text-white\/70 {
-      color: color-mix(in oklab, var(--color-white) 70%, transparent);
     }
   }
 
@@ -1433,10 +1414,6 @@
 
     .md\:block {
       display: block;
-    }
-
-    .md\:hidden {
-      display: none;
     }
 
     .md\:grid-cols-2 {

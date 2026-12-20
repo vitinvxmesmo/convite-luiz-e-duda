@@ -58,7 +58,7 @@ function GiftCatalog() {
     }["GiftCatalog.useEffect"], []);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "GiftCatalog.useEffect": ()=>{
-            fetch(window.location.hostname === "localhost" ? "/api/local/gifts-list" : "/.netlify/functions/gifts-list").then({
+            fetch("/api/gifts-list").then({
                 "GiftCatalog.useEffect": (response)=>response.ok ? response.json() : Promise.reject(new Error("load"))
             }["GiftCatalog.useEffect"]).then({
                 "GiftCatalog.useEffect": (rows)=>setGifts(rows.map({
@@ -577,11 +577,11 @@ __turbopack_context__.s([
 ]);
 const eventConfig = {
     date: "12/02/2027",
-    time: "19:00",
+    time: "19:30",
     venue: "ASSUNA - Associação dos Servidores do SAAE Unaí",
     address: "",
     mapsUrl: "https://maps.app.goo.gl/Y2vgRHwWR8eukvEk7",
-    calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Noivado%20Maria%20Eduarda%20%26%20Luiz%20Otavio&dates=20270212T190000/20270212T220000&location=ASSUNA%20-%20Associa%C3%A7%C3%A3o%20dos%20Servidores%20do%20SAAE%20Una%C3%AD&details=Festa%20de%20noivado%20de%20Maria%20Eduarda%20e%20Luiz%20Otavio",
+    calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Noivado%20Luiz%20Otavio%20%26%20Maria%20Eduarda&dates=20270212T193000/20270212T223000&location=ASSUNA%20-%20Associa%C3%A7%C3%A3o%20dos%20Servidores%20do%20SAAE%20Una%C3%AD&details=Festa%20de%20noivado%20de%20Luiz%20Otavio%20e%20Maria%20Eduarda",
     dressCode: "",
     rsvpDeadline: "PRAZO_A_DEFINIR",
     musicUrl: "",
